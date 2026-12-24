@@ -1,0 +1,12 @@
+{
+  "name": "smart-tsx",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --parallel --filter frontend --filter backend run dev",
+    "build": "pnpm --filter frontend run build"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  },
+  "packageManager": "pnpm@11.25.0"
+}

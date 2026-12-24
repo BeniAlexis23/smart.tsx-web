@@ -1,0 +1,349 @@
+@import "tailwindcss";
+@theme {
+  --color-cyan-400: #22d3ee;
+}
+:root {
+  color-scheme: dark;
+  --cyan: #22d3ee;
+  --line: #ffffff17;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+body {
+  background: #090e17;
+  color: #f8fafc;
+  font-family: "Manrope Variable", sans-serif;
+}
+button,
+a {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 4px;
+}
+.wrap {
+  width: min(86%, 1280px);
+  margin: auto;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #090e17f5;
+  border-bottom: 1px solid var(--line);
+}
+header > .wrap {
+  height: 84px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--cyan);
+}
+.logo span {
+  font:
+    bold 30px/0.96 Consolas,
+    monospace;
+  letter-spacing: -1px;
+  color: #f8fafc;
+}
+.logo b,
+h1 span,
+h2 span {
+  color: var(--cyan);
+}
+.logo small {
+  display: block;
+  font: 500 9px/1 "Manrope Variable";
+  letter-spacing: 5px;
+  margin: 6px 0 0 2px;
+  color: #bbc9dc;
+}
+nav {
+  display: flex;
+  gap: clamp(24px, 3.2vw, 54px);
+  font-size: 15px;
+  font-weight: 600;
+  color: #c2ccda;
+}
+nav a {
+  position: relative;
+}
+nav a:hover,
+nav a[aria-current] {
+  color: var(--cyan);
+}
+nav a[aria-current]:after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 25%;
+  width: 50%;
+  height: 2px;
+  background: var(--cyan);
+}
+section {
+  padding: 90px 0;
+  border-bottom: 1px solid var(--line);
+}
+#inicio {
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 78% 54%, #09214a70, transparent 51%);
+}
+.hero {
+  position: relative;
+  padding: clamp(72px, 6.5vw, 104px) 0;
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font:
+    600 13px/1.4 Consolas,
+    monospace;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+.label:before {
+  content: "";
+  width: 34px;
+  height: 2px;
+  background: var(--cyan);
+}
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  letter-spacing: -0.047em;
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(52px, 5.32vw, 80px);
+  margin-top: 25px;
+  line-height: 1.065;
+}
+h1 span {
+  background: linear-gradient(100deg, #36e4f4, #22d3ee 51%, #428aff);
+  background-clip: text;
+  color: transparent;
+}
+.copy,
+.card p {
+  color: #acb9cc;
+  font-size: 18px;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+.hero .copy {
+  max-width: min(510px, 45vw);
+  margin: 26px 0 34px;
+}
+.art {
+  width: 56%;
+  position: absolute;
+  right: -6%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(ellipse, #0054e62b, transparent 66%);
+}
+.art:before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background-image:
+    linear-gradient(#478be319 1px, transparent 1px),
+    linear-gradient(90deg, #478be319 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: radial-gradient(ellipse, #000 25%, transparent 69%);
+}
+canvas {
+  width: 100%;
+  position: relative;
+  mask-image: radial-gradient(ellipse, #000 64%, transparent 74%);
+}
+h2 {
+  font-size: clamp(36px, 3.5vw, 54px);
+  margin-top: 16px;
+}
+h3 {
+  font-size: 21px;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+#servicios,
+#proceso {
+  background: #0c121d;
+  padding-top: 70px;
+}
+.card,
+.modal {
+  background: linear-gradient(135deg, #121e2e, #0d1521);
+  border: 1px solid #263449;
+  border-radius: 16px;
+  padding: 28px;
+  text-align: left;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  transition: 0.25s;
+}
+.card div {
+  width: 100%;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+}
+.card h3 {
+  margin-top: 30px;
+}
+.card p {
+  font-size: 16px;
+  margin-top: 12px;
+}
+.modal {
+  position: fixed;
+  z-index: 50;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92%, 500px);
+  max-height: 90dvh;
+  overflow: auto;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+}
+.split .copy {
+  max-width: 550px;
+}
+input,
+textarea {
+  margin-top: 8px;
+  display: block;
+  background: #101a29;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 13px;
+  width: 100%;
+}
+@media (max-width: 1000px) {
+  .wrap {
+    width: 90%;
+  }
+  .actions a {
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  .art {
+    right: -9%;
+  }
+  .hero .copy {
+    font-size: 16px;
+  }
+}
+@media (max-width: 767px) {
+  header > .wrap {
+    height: 70px;
+  }
+  .logo {
+    gap: 6px;
+  }
+  .logo svg {
+    width: 40px;
+  }
+  .logo span {
+    font-size: 23px;
+  }
+  .logo small {
+    font-size: 7px;
+    letter-spacing: 3.5px;
+  }
+  header a[data-slot] {
+    padding: 0 12px;
+    height: 39px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  nav {
+    display: none;
+  }
+  nav.open {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 26px 5%;
+    background: #0d1624;
+    flex-direction: column;
+    align-items: start;
+  }
+  section,
+  #servicios,
+  #proceso {
+    padding: 56px 0;
+  }
+  .hero {
+    padding: 55px 0 0;
+  }
+  h1 {
+    font-size: clamp(35px, 10.3vw, 63px);
+  }
+  .label {
+    font-size: 11px;
+  }
+  .hero .copy {
+    max-width: 480px;
+    margin: 21px 0 25px;
+  }
+  .actions {
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .actions a {
+    padding: 0 12px;
+    gap: 6px;
+    font-size: 13px;
+    height: 46px;
+  }
+  .art {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: min(110%, 510px);
+    margin: 4px auto -6px;
+    left: 50%;
+    translate: -50% 0;
+  }
+  .split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .copy {
+    font-size: 16px;
+  }
+}
+@media (max-width: 430px) {
+  .actions a {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card {
+    transition: none;
+  }
+}
