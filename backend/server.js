@@ -3,11 +3,15 @@ import { MongoClient } from "mongodb";
 import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
 
+if (process.env.NODE_ENV === "production" && !process.env.MONGODB_URI) {
+  throw new Error("Falta MONGODB_URI en el entorno del backend");
+}
 const db = new MongoClient(
   process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/smart_tsx",
   { serverSelectionTimeoutMS: 2500 },
 );
 const app = express();
+app.set("trust proxy", Number(process.env.TRUST_PROXY_HOPS || 0));
 app.disable("x-powered-by");
 app.use(express.json({ limit: "16kb" }));
 const contact = z
@@ -43,6 +47,9 @@ app.post(
     }
   },
 );
-app.listen(4000, "127.0.0.1", () =>
-  console.log("API en http://127.0.0.1:4000"),
-);
+const host = process.env.HOST || "127.0.0.1";
+const port = Number(process.env.PORT || 4000);
+const server = app.listen(port, host, () => console.log(`API en ${host}:${port}`));
+process.once("SIGTERM", () => {
+  server.close(() => db.close());
+});

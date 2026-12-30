@@ -1,11 +1,8 @@
 export default {
   devIndicators: false,
-  async rewrites() {
-    return [
-      {
-        source: "/api/:path*",
-        destination: "http://127.0.0.1:4000/api/:path*",
-      },
-    ];
-  },
+  poweredByHeader: false,
+  ...(process.env.STANDALONE === "1" && {
+    output: "standalone",
+    outputFileTracingRoot: new URL("../", import.meta.url).pathname,
+  }),
 };

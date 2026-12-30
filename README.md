@@ -1,5 +1,7 @@
 # smart.tsx Technologies
 
+Para producción, sigue la [guía de despliegue en Dokploy](DOKPLOY.md) con frontend, backend y MongoDB separados.
+
 Landing local con pnpm 11 (workspaces). Probada con Node.js 24 y MongoDB 8.
 
 ## Inicio en PowerShell
